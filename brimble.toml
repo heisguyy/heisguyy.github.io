@@ -9,10 +9,6 @@ command = "npm run build"
 output = "dist"
 runtime = { node = "24" }
 
-[services.portfolio.network]
-cache = { purge_on_deploy = true }
-headers = { frame = "SAMEORIGIN", nosniff = true, hsts = true }
-
 [services.portfolio.secrets]
 # the site's own address, with https. Comment threads are filed under it.
 required = ["PUBLIC_SITE_URL"]
