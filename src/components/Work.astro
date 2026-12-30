@@ -3,27 +3,27 @@ import Doctor from './art/Doctor.astro';
 import Phone from './art/Phone.astro';
 import TranscriptionWide from './art/TranscriptionWide.astro';
 ---
-<section id="work" style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px) 136px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px"><h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.03em"><span style="white-space: nowrap">Selected work, <svg class="gif" aria-hidden="true" viewBox="0 0 96 68" style="width: 1.13em; height: 0.8em; border-radius: 0.18em; background: #101b33; vertical-align: -0.1em; transform: rotate(3deg)"><g stroke-width="8" stroke-linecap="round"><path class="g-bar" d="M16 24v20" stroke="#ff6a55"></path><path class="g-bar" d="M32 12v44" stroke="#ffd04a" style="animation-delay: -0.3s"></path><path class="g-bar" d="M48 20v28" stroke="#5fc8f2" style="animation-delay: -0.55s"></path><path class="g-bar" d="M64 10v48" stroke="#7dff9b" style="animation-delay: -0.2s"></path><path class="g-bar" d="M80 26v16" stroke="#ff9ec0" style="animation-delay: -0.7s"></path></g></svg></span> <span style="color: var(--mute)">with a little color.</span></h2><a class="more" href="/projects/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap">See all projects<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"></path></svg></a></div>
-<div class="cards" style="display: flex; flex-wrap: wrap; gap: 56px 24px">
+<section id="work" style="max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px) clamp(104px, 13vw, 192px); display: flex; flex-direction: column; gap: 60px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px"><h2 style="margin: 0; font-weight: 500; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.03em"><span style="white-space: nowrap">Selected work, <svg class="gif" aria-hidden="true" viewBox="0 0 96 68" style="width: 1.13em; height: 0.8em; border-radius: 0.18em; background: #101b33; vertical-align: -0.1em; transform: rotate(3deg)"><g stroke-width="8" stroke-linecap="round"><path class="g-bar" d="M16 24v20" stroke="#ff6a55"></path><path class="g-bar" d="M32 12v44" stroke="#ffd04a" style="animation-delay: -0.3s"></path><path class="g-bar" d="M48 20v28" stroke="#5fc8f2" style="animation-delay: -0.55s"></path><path class="g-bar" d="M64 10v48" stroke="#7dff9b" style="animation-delay: -0.2s"></path><path class="g-bar" d="M80 26v16" stroke="#ff9ec0" style="animation-delay: -0.7s"></path></g></svg></span> <span style="color: var(--mute)">with a little color.</span></h2><a class="more" href="/projects/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 44px; padding: 0 19px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 16px; line-height: 1; text-decoration: none; white-space: nowrap">See all projects<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"></path></svg></a></div>
+<div class="cards" style="display: flex; flex-wrap: wrap; gap: 88px 48px">
 <article style="flex: 7 1 min(520px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<Doctor height={440} />
+<Doctor height={330} radius={24} />
 <div style="max-width: 560px">
-<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 22px; line-height: 1.3"><a href="https://www.clarilux.ai" target="_blank" rel="noopener">Clarilux</a></h3>
+<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 19px; line-height: 1.35"><a href="https://www.clarilux.ai" target="_blank" rel="noopener">Clarilux</a></h3>
 <p style="margin: 0; color: var(--soft)">A spoken examiner that helps doctors practice for their oral board exams. I built its voice service and fine-tuned a model for it.</p>
 </div>
 </article>
 <article style="flex: 5 1 min(400px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<Phone height={440} />
+<Phone height={330} radius={24} />
 <div style="max-width: 560px">
-<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 22px; line-height: 1.3">Customer success voice agent</h3>
+<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 19px; line-height: 1.35">Customer success voice agent</h3>
 <p style="margin: 0; color: var(--soft)">A real-time support agent, grounded in user manuals. It says it’s a bot, hands over to a live human, and creates a ticket on Zendesk if necessary.</p>
 </div>
 </article>
 <article style="flex: 12 1 min(1000px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <TranscriptionWide />
 <div style="max-width: 560px">
-<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 22px; line-height: 1.3"><a href="/transcribe/">Audio transcription</a></h3>
+<h3 style="margin: 0 0 6px; font-weight: 600; font-size: 19px; line-height: 1.35"><a href="/transcribe/">Audio transcription</a></h3>
 <p style="margin: 0; color: var(--soft)">Drop in a recording and get the words back, with no account. Long audio is split into chunks and transcribed with <span style="white-space: nowrap">Qwen3-ASR-1.7B</span>.</p>
 </div>
 </article>

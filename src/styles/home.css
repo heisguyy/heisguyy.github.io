@@ -14,10 +14,10 @@
 [aria-label="Your recording"]{scroll-margin:24px}
 @media (min-width:1041px){
 header{padding-top:20px!important;padding-bottom:20px!important}
-.intro{--f:clamp(48px,min(5.2vw,8.2svh),76px);padding-top:52px!important;padding-bottom:28px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px!important;align-items:end}
+.intro{--f:clamp(40px,min(3.9vw,6.4svh),56px);padding-top:76px!important;padding-bottom:44px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px!important;align-items:end}
 .intro .hint-s{display:none}.intro h1{grid-column:1/-1;font-size:var(--f)!important}
-.intro .bio{max-width:800px!important;font-size:19px!important}.intro .hero{flex-wrap:nowrap!important}
-.stage{--st:clamp(330px,calc(100svh - 325px - 2.28*clamp(48px,min(5.2vw,8.2svh),76px)),520px)}}
+.intro .bio{max-width:560px!important;font-size:18px!important}.intro .hero{flex-wrap:nowrap!important}
+.stage{--st:clamp(290px,calc(100svh - 362px - 2.28*clamp(40px,min(3.9vw,6.4svh),56px)),440px)}}
 @media (min-width:1041px) and (max-height:730px){
 .intro{--f:clamp(36px,3.3vw,46px);padding-top:50px!important;gap:16px 40px!important;padding-bottom:20px!important}.intro .bio{max-width:none!important;font-size:18px!important;line-height:1.45!important}
 .stage{--st:clamp(270px,calc(100svh - 288px - 1.14*clamp(36px,3.3vw,46px)),420px)}.perch{top:76px!important}}
@@ -28,3 +28,4 @@ header{padding-top:20px!important;padding-bottom:20px!important}
 .intro>.bio{order:2;margin:0 20px!important;font-size:19px!important}.intro>.hero{order:3;margin:26px 20px 88px!important}
 .stage{--st:clamp(320px,calc(100svh - 470px),420px)}.line>div:nth-child(4){padding-right:0;padding-bottom:0}.bye{bottom:auto;top:auto;position:static}.bye button{height:42px!important}
 .line canvas:not(:only-child){height:calc(var(--st)*.16)!important}}
+.stage{border-radius:24px!important}

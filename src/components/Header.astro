@@ -4,7 +4,7 @@ const { active, exact = true } = Astro.props;
 const PAGES = [['/', 'Home'], ['/projects/', 'Projects'], ['/writing/', 'Writing']] as const;
 const current = (name: string) => (name === active ? (exact ? 'page' : 'true') : undefined);
 ---
-<header style="max-width: 1312px; margin: 0 auto; padding: 28px clamp(20px, 4.5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<header style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(20px, 4.5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
 <a href="/" style="font-family: Doto, monospace; font-weight: 900; font-size: 24px; line-height: 44px; white-space: nowrap; text-decoration: none">Oluwatosin Olajide</a>
 <nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 1.7vw, 30px)">
 {PAGES.map(([href, name]) => <a href={href} aria-current={current(name)} style={`line-height: 44px; text-decoration: ${active === name ? 'underline' : 'none'}`}>{name}</a>)}

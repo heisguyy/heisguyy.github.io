@@ -36,10 +36,10 @@ button.more[aria-expanded=true]:hover{background:var(--fg)!important}
 @media (max-width:700px){.t-body{padding:16px!important}.t-chunk{height:110px}.t-chunk.apart{margin:0 2px}.t-steps{gap:4px 7px!important;font-size:clamp(11.5px,3.4vw,16px)!important}.t-btn{flex:1 1 auto;padding:0 12px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.t-spin{animation:none}.t-chunk,.t-bars,.t-bars span,.t-words{transition:none}}
 @media (min-height:470px){
-.one{height:100svh;display:flex;flex-direction:column}.one>header,.one>.bar{flex:none}.one>header{width:100%;box-sizing:border-box;max-width:1440px!important;padding-top:20px!important;padding-bottom:16px!important}
+.one{height:100svh;display:flex;flex-direction:column}.one>header,.one>.bar{flex:none}.one>header{width:100%;box-sizing:border-box;max-width:1248px!important;padding-top:20px!important;padding-bottom:16px!important}
 .one>main{flex:1 1 0;min-height:0;display:flex}
-.t-page{max-width:1440px!important;flex:1 1 0;min-width:0;min-height:0;box-sizing:border-box;padding-top:clamp(14px,3.2svh,36px)!important;padding-bottom:clamp(12px,2.4svh,28px)!important;gap:clamp(12px,2.8svh,30px)!important}
-.t-title{flex:none;align-items:center!important}.t-title h1{font-size:clamp(28px,min(4.4vw,6.6svh),60px)!important}
+.t-page{max-width:1248px!important;flex:1 1 0;min-width:0;min-height:0;box-sizing:border-box;padding-top:clamp(14px,3.2svh,36px)!important;padding-bottom:clamp(12px,2.4svh,28px)!important;gap:clamp(12px,2.8svh,30px)!important}
+.t-title{flex:none;align-items:center!important}.t-title h1{font-size:clamp(26px,min(3.2vw,5.4svh),46px)!important}
 .t-tool{flex:1 1 0;min-height:0;gap:clamp(8px,1.8svh,18px)!important}.t-steps,.t-try{flex:none}
 .t-box{flex:1 1 0;min-height:0;max-height:560px;display:flex;flex-direction:column}.t-box>p{flex:none;padding:11px 20px 12px!important}
 .t-body{flex:1 1 0;min-height:0!important;padding:clamp(14px,2.8svh,28px)!important}
