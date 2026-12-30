@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Transcriber from '../components/Transcriber';
+import '../styles/transcribe.css';
+---
+<Base title="Audio transcription" description="Drop in a recording and get the transcript back, with no account." class="one">
+<Header active="Projects" exact={false} />
+<div class="bar" style="position: static"><div style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); height: 64px; display: flex; align-items: center"><nav aria-label="Breadcrumb" style="min-width: 0"><ol class="crumbs"><li><a href="/projects/">Projects</a></li><li><span class="cut" aria-current="page">Audio transcription</span></li></ol></nav></div></div>
+<main>
+<Transcriber client:load />
+</main>
+</Base>

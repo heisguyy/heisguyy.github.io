@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Reading from '../components/art/Reading.astro';
+import { essays, essayUrl, fullTitle, longDate } from '../lib/essays';
+const list = await essays();
+---
+<Base title="Writing" description="Essays and papers by Oluwatosin Olajide.">
+<Header active="Writing" />
+<main>
+<section style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); padding-top: clamp(40px, 6vw, 88px); padding-bottom: 112px; display: flex; flex-direction: column; gap: 56px">
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(38px, 5.5vw, 80px); line-height: 1.1; letter-spacing: -0.035em">Writing, <span style="color: var(--mute)">every last word.</span></h1>
+{list.map((essay, i) => (<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">{i === 0 && <div class="big" style="flex: 7 1 480px; min-width: 0"><Reading /></div>}
+<div style="flex: 5 1 340px; min-width: 0"><h2 style="margin: 0 0 10px; font-weight: 500; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -0.025em"><a href={essayUrl(essay)} style="text-decoration: none">{fullTitle(essay)}</a></h2><p style="margin: 0; max-width: 480px; font-size: 20px; color: var(--soft)">{essay.data.summary}</p><p style="margin: 12px 0 0; color: var(--soft)">{longDate(essay.data.date)}</p></div></article>))}
+</section>
+<section style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 32px 24px"><h2 style="flex: 4 1 260px; margin: 0; font-weight: 500; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Papers</h2><div style="flex: 9 1 520px; min-width: 0"><article style="padding: 26px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px"><div style="flex: 1 1 300px; min-width: 0; max-width: 760px"><h3 style="margin: 0 0 8px; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.015em"><a href="https://aclanthology.org/2026.africanlp-main.5" target="_blank" rel="noopener">AfriCaption: Establishing a New Paradigm for Image Captioning in African Languages</a></h3><p style="margin: 0 0 4px; color: var(--soft)">Mardiyyah Oduwole, Prince Mireku, Fatimo Adebanjo, <strong style="font-weight: 600; color: var(--fg)">Oluwatosin Olajide</strong>, Mahi Aminu Aliyu, Jekaterina Novikova</p><p style="margin: 0; color: var(--soft)">AfricaNLP workshop, EACL 2026</p></div><span style="line-height: 35px; color: var(--soft)">2026</span></article>
+<article style="padding: 26px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px"><div style="flex: 1 1 300px; min-width: 0; max-width: 760px"><h3 style="margin: 0 0 8px; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.015em"><a href="https://arxiv.org/abs/2509.07471" target="_blank" rel="noopener">From Scarcity to Efficiency: Investigating the Effects of Data Augmentation on African Machine Translation</a></h3><p style="margin: 0 0 4px; color: var(--soft)">Mardiyyah Oduwole, <strong style="font-weight: 600; color: var(--fg)">Oluwatosin Olajide</strong>, Jamiu Suleiman, Faith Hunja, Busayo Awobade, Fatimo Adebanjo, Comfort Akanni, Chinonyelum Igwe, Peace Ododo, Promise Omoigui, Abraham Owodunni, Steven Kolawole</p><p style="margin: 0; color: var(--soft)">LM4UC @ AAAI, arXiv preprint</p></div><span style="line-height: 35px; color: var(--soft)">2025</span></article>
+</div></section>
+</main>
+<footer style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="more" href="/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap">Back home</a>
+<a class="more" href="/projects/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap">See all projects<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"></path></svg></a>
+</footer>
+</Base>

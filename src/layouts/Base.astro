@@ -1,0 +1,41 @@
+---
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/doto/900.css';
+import '@fontsource/gochi-hand/400.css';
+import '../styles/global.css';
+import Feather from '../components/Feather.astro';
+import { LAUNCHED } from '../config';
+import { paint } from '../lib/tone';
+
+interface Props { title?: string; description: string; class?: string; type?: string }
+const { title, description, class: cls, type = 'website' } = Astro.props;
+const name = title ? `${title} by Oluwatosin Olajide` : 'Oluwatosin Olajide';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name}</title>
+<meta name="description" content={description}>
+{!LAUNCHED && <meta name="robots" content="noindex, nofollow">}
+<link rel="canonical" href={url}>
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="Oluwatosin Olajide" href="/feed.xml">
+<meta property="og:title" content={name}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={type}>
+<meta property="og:url" content={url}>
+<script is:inline set:html={`(${paint.toString()})()`} />
+<slot name="head" />
+</head>
+<body>
+<div class:list={['page', cls]}>
+<slot />
+<Feather />
+</div>
+</body>
+</html>

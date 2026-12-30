@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Essay from '../../components/Essay';
+import { essays, essayUrl, fullTitle, longDate } from '../../lib/essays';
+import '../../styles/article.css';
+
+export const getStaticPaths = async () => (await essays()).map((essay) => ({ params: { slug: essay.id }, props: { essay } }));
+const { essay } = Astro.props, { data } = essay;
+const { Content, remarkPluginFrontmatter: extra } = await render(essay);
+---
+<Base title={fullTitle(essay)} description={data.summary} type="article">
+<Header active="Writing" exact={false} />
+<Essay client:load title={data.title} subtitle={data.subtitle} iso={data.date.toISOString().slice(0, 10)} date={longDate(data.date)}
+  minutes={extra.minutes} heads={extra.heads} talk={extra.talk} url={new URL(essayUrl(essay), Astro.site).href}>
+<Content />
+</Essay>
+</Base>

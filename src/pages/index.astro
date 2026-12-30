@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero';
+import News from '../components/News.astro';
+import NewsPopup from '../components/NewsPopup.astro';
+import Work from '../components/Work.astro';
+import LatestWriting from '../components/LatestWriting.astro';
+import Experience from '../components/Experience.astro';
+import KnightsTour from '../components/KnightsTour';
+import Contact from '../components/Contact.astro';
+import '../styles/art.css';
+import '../styles/home.css';
+---
+<Base description="Machine Learning Engineer and applied AI researcher in Lagos, building interactive, culturally grounded multimodal AI.">
+<!-- the host answers unknown addresses with this page, so send those on to the 404 -->
+<script is:inline slot="head">if (!['/', '/index.html'].includes(location.pathname)) location.replace('/404.html');</script>
+<Header active="Home" />
+<main id="top">
+<Hero client:load />
+<News />
+<Work />
+<LatestWriting />
+<Experience />
+<KnightsTour client:visible />
+<Contact />
+</main>
+<NewsPopup />
+</Base>

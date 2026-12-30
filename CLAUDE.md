@@ -4,24 +4,59 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a Jekyll-based personal portfolio/blog site (`heisguyy.github.io`), deployed via GitHub Pages. It has no build tooling beyond Jekyll/Sass — no JS bundler, no package.json, no test suite.
+Oluwatosin Olajide's portfolio: a static Astro site with Preact for the interactive parts. It is hosted on Brimble from the `redesign` branch, with a separate Remark42 server for comments (`infra/remark42/`).
+
+**`main` still holds the old Jekyll site, which GitHub Pages serves at heisguyy.github.io. Do not merge `redesign` into `main` until the owner launches the new site.**
 
 ## Commands
 
 ```bash
-bundle install          # install gems (Jekyll 4.3.2, minima theme, jekyll-feed)
-bundle exec jekyll serve   # run local dev server with live reload (default: http://localhost:4000)
-bundle exec jekyll build   # build static site into _site/
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # into dist/
+npm run check      # types
+npm test           # unit tests
+npm run test:e2e   # browser tests; run `npx playwright install chromium webkit` once first
 ```
 
-There is no lint or test command configured.
+The browser tests reuse whatever is on port 4329, so stop an old preview after changing code.
 
 ## Architecture
 
-- **`_config.yml`** — global site settings (title, email, social handles, theme `minima`, plugins). Not reloaded on `jekyll serve`; restart the server after editing.
-- **Pages are plain HTML files with Liquid front matter** (`index.html`, `blog.html`, `project.html`, `404.html`) rather than Markdown — each declares a `layout:` in its front matter and the actual markup lives inline in the file (not just in the layout).
-- **`_layouts/`** — page shells (`home.html`, `blog.html`, `post.html`, `projects.html`, `random.html`). Each layout independently duplicates the same `<nav>`/hamburger-menu/footer boilerplate rather than sharing a common include, so navigation changes (e.g. adding a link) must be repeated across every layout file in `_layouts/`.
-- **`_posts/`** — blog posts in Jekyll's `YYYY-MM-DD-title.markdown` naming convention, rendered through the `post` layout and listed on `blog.html` (grouped by year via `group_by_exp`).
-- **`project.html`** — hand-written list of projects grouped by year (not data-driven from `_data/` or front matter), each entry with inline SVG social icons (GitHub, etc.) — new projects are added by copying an existing entry's markup block.
-- **`assets/`** — `css/style.css` (hand-written, no Sass partials/preprocessing pipeline beyond Jekyll's built-in Sass support with `quiet_deps: true`), `js/main.js` (hamburger nav toggle), `images/`, `gif/`.
-- No component/include system (`_includes/`) is currently used — shared markup is copy-pasted across layouts.
+- **`src/config.ts`**: resume, booking links, email, transcription service, comments server and launch switch. Build settings are listed in `.env.example`.
+- **`src/pages/`**: thin pages. Static sections are `.astro` components. Stateful parts are `.jsx`: `Hero` (parrots and call), `KnightsTour`, `Essay` (reading page), `Transcriber`.
+- **`src/lib/call.ts`**: the scripted parrot calls (sound, captions, moving bars, recording). `Hero` and `Essay` only decide what is said next. Lines play from `public/media/voices.json`, keyed by their exact text. A line without a recording falls back to the browser's voice, then to silent captions.
+- **`src/lib/tone.ts`**: works out every color from one gray, saved in localStorage as `tone`. `Base.astro` also inlines `paint()` in `<head>`, so that function must not use anything outside itself.
+- **`src/lib/remark-essay.mjs`**: the extra essay syntax below.
+- **`src/data/`**: projects and news. A project's `art` names a file in `src/components/art/`.
+- Styles came from the design files. Several rules depend on direct children (`main>section`, `#top>*`), so check the layout tests after changing page structure.
+
+## Writing an essay
+
+Add `src/content/essays/my-essay.md`. It is published at `/blog/my-essay/` and appears on the home page, Writing and the feed.
+
+```markdown
+---
+title: Demystifying Loss Functions
+subtitle: Cross Entropy            # optional
+date: 2020-11-21
+summary: One sentence for lists and search results.
+colors: N=white, t_{i,j}=blue      # optional tints for equation symbols: white, gray, blue, black
+---
+```
+
+Beyond ordinary Markdown and `$math$`:
+
+- `==a passage=={id}` marks words the parrot can light up.
+- A `parrot` code block holds what is said in that section, one line each: `you: Why?` or `parrot: Because. {id}`.
+- A `figure` code block names an interactive figure registered in `src/figures/index.js`.
+- `<!-- contents: Title -->` adds the next block to the contents list.
+- `![alt](/media/moving.gif "still: /media/still.jpg")` gives a still picture for reduced motion. Any other title becomes a caption.
+
+Astro caches rendered essays. After changing `remark-essay.mjs` or the math packages, delete `node_modules/.astro` before building. `package.json` pins every copy of KaTeX to one version, because equation markup and styles must match.
+
+## Rules to keep
+
+- Never say or imply where the owner works now. "Some of the places I have worked" has no dates or roles.
+- Black, white and gray with one blue accent. Red is only for the parrots' tails.
+- Respect `prefers-reduced-motion`, and keep keyboard focus, labels and captions working.

@@ -1,0 +1,100 @@
+/* Animations inside the project pictures. */
+.p-show{animation:k-show 11s linear infinite}
+@keyframes k-show{0%{clip-path:inset(0 100% 0 0);opacity:1}58%,92%{clip-path:inset(0 0 0 0);opacity:1}99%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+.p-pass{animation:k-pass 11s linear infinite}
+@keyframes k-pass{0%{transform:translateX(0);opacity:1}57%{opacity:1}58%{transform:translateX(var(--w));opacity:0}100%{transform:translateX(var(--w));opacity:0}}
+.p-drift{animation:k-drift 24s linear infinite}
+@keyframes k-drift{to{transform:translateX(var(--w))}}
+.p-sway{animation:k-sway 6s ease-in-out infinite alternate}
+@keyframes k-sway{from{transform:rotate(-2deg) skewX(1.5deg)}to{transform:rotate(2deg) skewX(-1.5deg)}}
+.p-cap{opacity:0;animation:k-cap 12s linear infinite}
+@keyframes k-cap{0%{opacity:0}4%,22%{opacity:1}25%,100%{opacity:0}}
+.p-cloud{animation:k-cloud 22s ease-in-out infinite alternate}
+@keyframes k-cloud{to{transform:translateX(150px)}}
+.p-echo{animation:k-echo 12s ease-in-out infinite both}
+@keyframes k-echo{0%,4%{opacity:0}16%,80%{opacity:1}92%,100%{opacity:0}}
+.p-write{stroke:#c4c4c4;stroke-dasharray:100 100;animation:k-write 14s linear infinite both}
+@keyframes k-write{0%{stroke-dashoffset:100;stroke:#3f6db3;opacity:0}.5%{opacity:1}7%{stroke-dashoffset:0;stroke:#3f6db3}10%,82%{stroke-dashoffset:0;stroke:#c4c4c4;opacity:1}88%,100%{stroke-dashoffset:0;opacity:0;stroke:#c4c4c4}}
+.p-line{stroke-dasharray:100 100;animation:k-line 12s ease-in-out infinite both}
+@keyframes k-line{0%{stroke-dashoffset:100;opacity:0}1%{opacity:1}14%,82%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
+.p-find{animation:k-find 12s linear infinite both}
+@keyframes k-find{0%,36%{opacity:0}41%,82%{opacity:1}89%,100%{opacity:0}}
+.p-ring{transform-box:fill-box;transform-origin:center;animation:k-ring 3.6s ease-out infinite}
+@keyframes k-ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){[class^="p-"]{animation:none!important}.p-pass,.p-cap{opacity:0}.p-cap:first-of-type{opacity:1}}
+.p-ecg{stroke-dasharray:100 100;animation:k-ecg 9s linear infinite both}
+@keyframes k-ecg{0%{stroke-dashoffset:100;opacity:1}45%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+.p-ans{animation:k-ans 9s ease-out infinite both}
+@keyframes k-ans{0%,46%{opacity:0;transform:translateY(12px)}52%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+.p-msg{animation:k-m0 12s ease-out infinite both}
+@keyframes k-m0{0%,2%{opacity:0;transform:translateY(14px)}6%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes k-m1{0%,15%{opacity:0;transform:translateY(14px)}19%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes k-m2{0%,28%{opacity:0;transform:translateY(14px)}32%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes k-m3{0%,41%{opacity:0;transform:translateY(14px)}45%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+.p-walk{stroke-dasharray:100 100;animation:k-walk 9s ease-in-out infinite both}
+@keyframes k-walk{0%{stroke-dashoffset:100;opacity:1}60%,90%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.p-patch{animation:k-patch 7s ease-in-out infinite alternate}
+@keyframes k-patch{0%,18%{transform:none}70%,100%{transform:translate(var(--px),var(--py))}}
+.p-pull{animation:k-pull 9s ease-in-out infinite both}
+@keyframes k-pull{0%,18%{transform:none}40%,86%{transform:translateY(54px)}100%{transform:none}}
+.p-one{animation:k-one 8s ease-in-out infinite both}
+.p-two{animation:k-one 8s ease-in-out 4s infinite both}
+@keyframes k-one{0%{opacity:.25}8%,46%{opacity:1}56%,100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){[class^="p-"]{animation:none!important}.p-cap{opacity:0}.p-cap:first-of-type{opacity:1}}
+[class^="p-s"],.p-idle,.p-wave,.p-ghost,.p-up,[class^="p-c"]{animation-duration:13s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-in-out}
+.p-cap{animation-duration:12s}
+.p-s0{animation-name:k-s0}
+@keyframes k-s0{0%,0%{fill:#8c8c8c}1%,14%{fill:#111}16%,100%{fill:#8c8c8c}}
+.p-s1{animation-name:k-s1}
+@keyframes k-s1{0%,14%{fill:#8c8c8c}16%,35%{fill:#111}37%,100%{fill:#8c8c8c}}
+.p-s2{animation-name:k-s2}
+@keyframes k-s2{0%,35%{fill:#8c8c8c}37%,49%{fill:#111}51%,100%{fill:#8c8c8c}}
+.p-s3{animation-name:k-s3}
+@keyframes k-s3{0%,49%{fill:#8c8c8c}51%,77%{fill:#111}79%,100%{fill:#8c8c8c}}
+.p-s4{animation-name:k-s4}
+@keyframes k-s4{0%,77%{fill:#8c8c8c}79%,96%{fill:#111}98%,100%{fill:#8c8c8c}}
+.p-idle{animation-name:k-idle}
+@keyframes k-idle{0%,9%{opacity:1}13%,97%{opacity:0}100%{opacity:1}}
+.p-wave{animation-name:k-wave}
+@keyframes k-wave{0%,12%{opacity:0}16%,94%{opacity:1}97%,100%{opacity:0}}
+.p-ghost{animation-name:k-ghost}
+@keyframes k-ghost{0%,36%{opacity:1}38%,100%{opacity:0}}
+.p-up{animation-name:k-up;animation-timing-function:linear}
+@keyframes k-up{0%,16%{clip-path:inset(-20px 100% -20px -20px)}36%,100%{clip-path:inset(-20px -20px -20px -20px)}}
+.p-ch0{animation-name:k-ch}
+.p-cb0{animation-name:k-cb0;stroke:#111}
+.p-cl0{animation-name:k-cl0}
+@keyframes k-cb0{0%,51%{stroke:#111;opacity:1}52%,54%{stroke:#3f6db3;opacity:1}56%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl0{0%,54%{opacity:0;transform:translateY(8px)}57%,100%{opacity:1;transform:none}}
+.p-ch1{animation-name:k-ch}
+.p-cb1{animation-name:k-cb1;stroke:#111}
+.p-cl1{animation-name:k-cl1}
+@keyframes k-cb1{0%,55%{stroke:#111;opacity:1}56%,58%{stroke:#3f6db3;opacity:1}60%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl1{0%,58%{opacity:0;transform:translateY(8px)}61%,100%{opacity:1;transform:none}}
+.p-ch2{animation-name:k-ch}
+.p-cb2{animation-name:k-cb2;stroke:#111}
+.p-cl2{animation-name:k-cl2}
+@keyframes k-cb2{0%,59%{stroke:#111;opacity:1}60%,62%{stroke:#3f6db3;opacity:1}64%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl2{0%,62%{opacity:0;transform:translateY(8px)}65%,100%{opacity:1;transform:none}}
+.p-ch3{animation-name:k-ch}
+.p-cb3{animation-name:k-cb3;stroke:#111}
+.p-cl3{animation-name:k-cl3}
+@keyframes k-cb3{0%,63%{stroke:#111;opacity:1}64%,66%{stroke:#3f6db3;opacity:1}68%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl3{0%,66%{opacity:0;transform:translateY(8px)}69%,100%{opacity:1;transform:none}}
+.p-ch4{animation-name:k-ch}
+.p-cb4{animation-name:k-cb4;stroke:#111}
+.p-cl4{animation-name:k-cl4}
+@keyframes k-cb4{0%,67%{stroke:#111;opacity:1}68%,70%{stroke:#3f6db3;opacity:1}72%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl4{0%,70%{opacity:0;transform:translateY(8px)}73%,100%{opacity:1;transform:none}}
+.p-ch5{animation-name:k-ch}
+.p-cb5{animation-name:k-cb5;stroke:#111}
+.p-cl5{animation-name:k-cl5}
+@keyframes k-cb5{0%,71%{stroke:#111;opacity:1}72%,74%{stroke:#3f6db3;opacity:1}76%,100%{stroke:#3f6db3;opacity:0}}
+@keyframes k-cl5{0%,74%{opacity:0;transform:translateY(8px)}77%,100%{opacity:1;transform:none}}
+@keyframes k-ch{0%,38%{transform:none}44%,100%{transform:translateX(var(--dx))}}
+@media (prefers-reduced-motion:reduce){.p-idle,[class^="p-cb"],.p-ghost{opacity:0}.p-up{clip-path:none}}
+.o-tile{perspective:400px}
+.o-flip{transform-style:preserve-3d;animation:o-flip 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes o-flip{0%,24%{transform:none}36%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.o-flip>span{backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){.o-flip{animation:none;transform:rotateY(180deg)}}

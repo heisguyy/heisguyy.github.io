@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Page not found" description="This page could not be found.">
+<Header active="Home" exact={false} />
+<main style="max-width: 1312px; margin: 0 auto; padding: clamp(40px, 6vw, 88px) clamp(20px, 4.5vw, 64px) 112px">
+<h1 style="margin: 0 0 20px; font-weight: 500; font-size: clamp(38px, 5.5vw, 80px); line-height: 1.1; letter-spacing: -0.035em">404, <span style="color: var(--mute)">nothing on this branch.</span></h1>
+<p style="margin: 0; font-size: 20px; color: var(--soft)">The link may be old. Try the <a href="/">home page</a>, <a href="/projects/">projects</a> or <a href="/writing/">writing</a>.</p>
+</main>
+</Base>

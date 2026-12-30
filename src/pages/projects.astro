@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { TOPICS, projects } from '../data/projects';
+import '../styles/art.css';
+import '../styles/projects.css';
+const art = Object.fromEntries(Object.entries(import.meta.glob<{ default: any }>('../components/art/*.astro', { eager: true })).map(([path, m]) => [path.split('/').pop()!.replace('.astro', ''), m.default]));
+const outside = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+<Base title="Projects" description="Projects by Oluwatosin Olajide in speech, language models, vision and MLOps.">
+<Header active="Projects" />
+<main>
+<section style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); padding-top: clamp(40px, 6vw, 88px); padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px">
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(38px, 5.5vw, 80px); line-height: 1.1; letter-spacing: -0.035em">Projects, <span style="color: var(--mute)">finished and otherwise.</span></h1>
+<div class="fit tags" role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 10px">{['All', ...TOPICS].map((t) => <button type="button" data-topic={t} aria-pressed={t === 'All' ? 'true' : 'false'} style="height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; font-weight: 500; font-size: 17px; transition: background-color 0.2s">{t}</button>)}</div>
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 56px 24px">
+{projects.map((p) => {
+  const Art = art[p.art];
+  return <article data-topics={p.topics.join(' ')} style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<Art />
+<div><h3 style="margin: 0 0 6px; font-weight: 600; font-size: 22px; line-height: 1.3">{p.href ? <a href={p.href} {...outside(p.href)}>{p.title}</a> : p.title}</h3><p style="margin: 0; max-width: 600px; color: var(--soft)" set:html={p.html} /><p style="margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--soft); font-size: 15px">{p.topics.map((t) => <span style="padding: 0 13px; border: 1px solid var(--mute); border-radius: 15px; color: var(--fg); font-weight: 500; line-height: 28px">{t}</span>)}{p.year && <span style="margin-left: 4px">{p.year}</span>}</p></div>
+</article>;
+})}
+</div>
+</section>
+</main>
+<footer style="max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="more" href="/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap">Back home</a>
+<a class="more" href="/writing/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 48px; padding: 0 22px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap">See all writing<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"></path></svg></a>
+</footer>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLElement>('[data-topic]'), cards = document.querySelectorAll<HTMLElement>('[data-topics]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const topic = b.dataset.topic!;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = topic !== 'All' && !c.dataset.topics!.split(' ').includes(topic); });
+  }));
+</script>

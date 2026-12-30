@@ -1,0 +1,41 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/doto": "^6.0.1",
+    "@fontsource/gochi-hand": "^6.0.0",
+    "@fontsource/hanken-grotesk": "^6.0.2",
+    "astro": "^7.5.5",
+    "github-slugger": "^2.0.0",
+    "katex": "^0.19.6",
+    "mdast-util-to-string": "^4.0.0",
+    "preact": "^11.3.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

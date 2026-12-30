@@ -1,0 +1,108 @@
+/* Shared by every page: header, menu, gray picker, parrot eyes, feather. */
+astro-island,astro-slot{display:contents}
+[hidden]{display:none!important}
+.page{background:var(--bg);color:var(--fg);font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.55;overflow:clip}
+.sun{display:none}[data-mode=dark] .sun{display:inline}[data-mode=dark] .moon{display:none}
+.quill,.quill *{cursor:none!important}
+:root{--bg:#e9e9e9;--fg:#000;--soft:#5c5c5c;--mute:#808080;--line:#c6c6c6;--panel:#dadada}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg)}
+a{color:var(--fg);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--soft)}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.tone{-webkit-appearance:none;appearance:none;width:clamp(120px,12vw,180px);height:44px;margin:0;background:transparent;cursor:grab}
+.tone::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,#000,#fff);box-shadow:0 0 0 1px var(--mute)}
+.tone::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,#000,#fff);box-shadow:0 0 0 1px var(--mute)}
+.tone::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:34px;margin-top:-9px;border-radius:7px;background:var(--bg);border:2px solid var(--fg);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.tone::-moz-range-thumb{width:18px;height:30px;border-radius:7px;background:var(--bg);border:2px solid var(--fg);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.head{transform:translate(calc(var(--x,0)*4px),calc(var(--y,0)*3px))}
+.look{transform:translate(calc(var(--x,0)*3px),calc(var(--y,0)*3px))}
+.lid{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.talking .jaw{animation:jaw .16s ease-in-out infinite alternate}
+@keyframes jaw{from{transform:translateY(0)}to{transform:translateY(8px)}}
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg)}to{transform:none}}
+.gif{overflow:hidden}
+.gif *{transform-box:fill-box}
+.g-dot{animation:dot 1.8s ease-in-out infinite}
+@keyframes dot{0%,40%,100%{transform:none}20%{transform:translateY(-5px)}}
+.g-rise{animation:rise 2.6s ease-in-out infinite}
+@keyframes rise{0%,100%{transform:translateY(20px)}35%,70%{transform:none}}
+.g-bar{transform-origin:center;animation:bar .7s ease-in-out infinite alternate}
+@keyframes bar{from{transform:scaleY(.4)}to{transform:none}}
+.g-draw{stroke-dasharray:100;animation:draw 3s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:100}60%,to{stroke-dashoffset:0}}
+.g-pen{animation:pen 3s ease-in-out infinite}
+@keyframes pen{from{transform:translate(-54px,3px)}60%,to{transform:none}}
+.g-pin{animation:pin 2.4s ease-in-out infinite}
+@keyframes pin{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
+.g-ring{transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%,55%{transform:scale(.3);opacity:0}65%{opacity:.8}to{transform:scale(1.3);opacity:0}}
+.story:hover .pill{background:var(--fg);color:var(--bg)!important}
+.buzz{transform-box:fill-box;transform-origin:center;animation:buzz 2.4s linear infinite}
+@keyframes buzz{0%,36%,100%{transform:none}3%,11%,19%,27%{transform:translate(-3px,1px) rotate(-1.6deg)}7%,15%,23%,31%{transform:translate(3px,-1px) rotate(1.6deg)}}
+.buzz-lines{animation:hum 2.4s linear infinite}
+@keyframes hum{0%,36%,100%{opacity:0}4%,31%{opacity:1}}
+.hint-s{display:none}
+@media (max-width:700px){.hint{display:none!important}.hint-s{display:block}}
+.hint-arrow{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(5px)}}
+.more .arr{transition:transform .2s}
+.more:hover{background:var(--panel)!important}
+.more:hover .arr{transform:translateX(4px)}
+.sheet{animation:sheet .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes sheet{from{transform:translateY(40px) scale(.97)}to{transform:none}}
+.g-in{stroke-dasharray:100;animation:ink 4s ease-in-out infinite}
+@keyframes ink{0%{stroke-dashoffset:100}25%,to{stroke-dashoffset:0}}
+.go{transition:transform .2s}
+.go:hover{transform:translateY(-3px)}
+.stage{transition:background-color .7s}
+.town{transition:transform .8s cubic-bezier(.6,0,.3,1)}
+.line{transition:opacity .5s .25s}
+.cell{transition:transform .7s cubic-bezier(.6,-.2,.5,1),visibility .9s}
+.slot:hover{background:var(--panel)!important}
+.cv .drop{transition:transform .2s}
+.cv:hover .drop{transform:translateY(3px)}
+.bird{transition:transform .2s}
+.bird:hover{transform:translateY(-6px)}
+.bus{animation:drive 16s linear infinite}
+@keyframes drive{from{left:-16%}to{left:106%}}
+.play{animation:play 7s linear infinite}
+@keyframes play{from{left:0}to{left:100%}}
+.scan{animation:scan 6s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(760px)}}
+.quill,.quill *{cursor:none!important}
+@media (prefers-reduced-motion:reduce){.lid,.talking .jaw,.pop,.bus,.play,.scan,.sheet,.hint-arrow,.buzz,.buzz-lines,.gif *{animation:none}.bird,.stage,.town,.line,.cell,.cv .drop,.more .arr{transition:none!important}html{scroll-behavior:auto}}
+.story{align-items:center!important}
+.burger{display:none;flex:none;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--fg);color:var(--bg)}
+.menu{display:none}
+@media (max-width:700px){
+header{padding-top:16px!important;padding-bottom:16px!important;flex-wrap:nowrap!important}header>nav,header>div{display:none!important}
+.burger{display:flex}
+.menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:7;box-sizing:border-box;padding:16px 20px 28px;background:var(--bg);color:var(--fg);overflow-y:auto;animation:drop .28s cubic-bezier(.2,1,.4,1)}
+.big{display:none!important}
+.cards{gap:0!important}.cards article{flex:1 1 100%!important;padding:24px 0;border-top:1px solid var(--line)}
+.cards article h2,.cards article h3{font-weight:500!important;font-size:26px!important;letter-spacing:-.02em}
+main>section:not(:first-child){padding-bottom:88px!important}
+#work,#writing{gap:32px!important}
+.fit,.hero:has(.cv),footer{flex-wrap:nowrap!important;gap:clamp(5px,1.8vw,8px)!important;max-width:100%}
+.fit button,.fit a,.hero .cv,.hero:has(.cv) button,footer a{flex:0 0 auto;height:44px!important;padding:0 clamp(8px,3.2vw,16px)!important;gap:clamp(5px,2vw,9px)!important;font-size:clamp(12.5px,3.8vw,16px)!important;white-space:nowrap}
+.fit[role=group] button{padding:0 clamp(6px,2.2vw,11px)!important;font-size:clamp(12px,3.6vw,16px)!important}
+.hero{gap:8px!important}.hero>span,.hero span[style*="margin-right"]{flex:0 0 100%;margin:0!important}
+.slot{flex:0 0 auto;height:44px!important;padding:0 clamp(9px,3.4vw,16px)!important;font-size:clamp(12.5px,3.7vw,16px)!important}
+.fit .arr,footer .arr,.hero .cv svg{width:14px!important;height:14px!important}
+.story{flex-wrap:nowrap!important;gap:14px!important}
+.story .pill{width:80px!important;height:32px!important;line-height:30px!important;border-radius:16px!important;font-size:14px!important}
+.story .pill+span{flex:1 1 0!important;min-width:0;font-size:18px!important;line-height:1.45!important}
+.reach{flex-wrap:nowrap!important;gap:5px!important;width:100%}.reach a{min-height:48px!important;padding:0 clamp(6px,2.3vw,16px) 0 clamp(5px,1.8vw,12px)!important;gap:clamp(4px,1.6vw,10px)!important;font-size:clamp(11px,3.35vw,16px)!important;white-space:nowrap}.reach svg{width:clamp(18px,5.6vw,30px)!important;height:clamp(18px,5.6vw,30px)!important}.reach svg[viewBox='0 0 48 48']{border-radius:7px!important}
+}
+@keyframes drop{from{transform:translateY(-24px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.menu{animation:none!important}}
+header{flex-wrap:nowrap!important}
+.flip{display:none;flex:none;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--mute);border-radius:50%;background:transparent;color:var(--fg)}
+.flip:hover{background:var(--panel)}
+@media (max-width:1040px){header .grays{display:none!important}header .flip{display:flex}}
+@media (max-width:700px){header .flip{display:none}header>a:first-child{font-size:clamp(17px,6vw,24px)!important}}

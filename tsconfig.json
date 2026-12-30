@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "portfolio-handoff"],
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "preact", "allowJs": true, "checkJs": false }
+}

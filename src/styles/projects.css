@@ -1,0 +1,4 @@
+.ask:hover{background:#22325a!important}
+@media (max-width:640px){.cell:nth-child(n+6){display:none}}
+@media (max-width:700px){.fit.tags{overflow-x:auto;scrollbar-width:none;margin:0 -20px;max-width:none!important;padding:4px 20px}.fit.tags::-webkit-scrollbar{display:none}.fit.tags button{padding:0 15px!important;font-size:15px!important}}
+[data-topic]{background:transparent;color:var(--fg)}[data-topic][aria-pressed=true]{background:var(--fg);color:var(--bg)}

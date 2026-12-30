@@ -1,0 +1,18 @@
+#:schema https://brimble.io/schema/brimble.json
+# The site. With one service in this file, it applies to whichever Brimble project deploys the repo.
+[services.portfolio]
+type = "static"
+
+[services.portfolio.build]
+install = "npm ci"
+command = "npm run build"
+output = "dist"
+runtime = { node = "24" }
+
+[services.portfolio.network]
+cache = { purge_on_deploy = true }
+headers = { frame = "SAMEORIGIN", nosniff = true, hsts = true }
+
+[services.portfolio.secrets]
+# the site's own address, with https. Comment threads are filed under it.
+required = ["PUBLIC_SITE_URL"]

@@ -1,0 +1,6 @@
+---
+interface Props { height?: number }
+const { height = 340 } = Astro.props;
+---
+<div class="big" role="img" aria-label="A blue desk phone ringing, its handset rattling in the cradle" style={`position: relative; width: 100%; height: ${height}px; border-radius: 32px; overflow: hidden; background: #c9cacb`}><img src="/media/phone-still.jpg" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"><video data-film="/media/phone.mp4" loop muted playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+<script>import '../../lib/film';</script>

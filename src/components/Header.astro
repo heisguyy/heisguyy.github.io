@@ -1,0 +1,25 @@
+---
+interface Props { active: 'Home' | 'Projects' | 'Writing'; exact?: boolean }
+const { active, exact = true } = Astro.props;
+const PAGES = [['/', 'Home'], ['/projects/', 'Projects'], ['/writing/', 'Writing']] as const;
+const current = (name: string) => (name === active ? (exact ? 'page' : 'true') : undefined);
+---
+<header style="max-width: 1312px; margin: 0 auto; padding: 28px clamp(20px, 4.5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="/" style="font-family: Doto, monospace; font-weight: 900; font-size: 24px; line-height: 44px; white-space: nowrap; text-decoration: none">Oluwatosin Olajide</a>
+<nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 1.7vw, 30px)">
+{PAGES.map(([href, name]) => <a href={href} aria-current={current(name)} style={`line-height: 44px; text-decoration: ${active === name ? 'underline' : 'none'}`}>{name}</a>)}
+</nav>
+<div class="grays" style="display: flex; align-items: center; gap: 14px">
+<label for="tone" style="font-size: 16px">Pick a gray</label>
+<input id="tone" class="tone" type="range" min="0" max="255" step="1" value="233">
+<output for="tone" style="font-family: Doto, monospace; font-weight: 900; font-size: 20px; width: 84px">#e9e9e9</output>
+</div>
+<button type="button" class="flip" data-flip aria-label="Switch to dark mode"><svg class="pop sun" aria-hidden="true" viewBox="0 0 32 32" style="width: 26px; height: 26px"><circle cx="16" cy="16" r="7" fill="#ffd04a"></circle><path d="M16 2v3M16 27v3M2 16h3M27 16h3M6 6l2 2M24 24l2 2M26 6l-2 2M8 24l-2 2" stroke="#ffd04a" stroke-width="3" stroke-linecap="round"></path></svg><svg class="pop moon" aria-hidden="true" viewBox="0 0 32 32" style="width: 26px; height: 26px"><path d="M27 19A12 12 0 1 1 13 5a10 10 0 0 0 14 14z" fill="#23356b"></path><circle cx="24" cy="8" r="2" fill="#f0a500"></circle></svg></button>
+<button type="button" class="burger" id="menu-open" aria-label="Open the menu" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 20px; height: 20px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h14M3 14h14"></path></svg></button>
+</header>
+<div class="menu" role="dialog" aria-modal="true" aria-label="Menu" id="menu" hidden>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="font-family: Doto, monospace; font-weight: 900; font-size: 24px; line-height: 44px; white-space: nowrap">Oluwatosin Olajide</span><button type="button" class="burger" id="menu-close" aria-label="Close the menu"><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 18px; height: 18px" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button></div>
+<nav aria-label="Pages" style="margin: 40px 0 32px">{PAGES.map(([href, name]) => <a href={href} aria-current={current(name)} style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 48px; line-height: 1.15; letter-spacing: -0.035em; text-decoration: none">{name}{active === name && <svg aria-hidden="true" viewBox="0 0 44 60" style="width: 30px; height: 41px"><path d="M4 58C8 40 14 18 40 3c3 22-6 40-28 45z" fill="#3f6db3"></path><path d="M4 58C12 42 22 24 36 9" stroke="#264a7f" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>}</a>)}</nav>
+<button type="button" data-flip style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 64px; padding: 0 24px; border: 1px solid var(--mute); border-radius: 32px; background: transparent; color: var(--fg); font-weight: 500; font-size: 20px"><svg class="pop sun" aria-hidden="true" viewBox="0 0 32 32" style="width: 28px; height: 28px"><circle cx="16" cy="16" r="7" fill="#ffd04a"></circle><path d="M16 2v3M16 27v3M2 16h3M27 16h3M6 6l2 2M24 24l2 2M26 6l-2 2M8 24l-2 2" stroke="#ffd04a" stroke-width="3" stroke-linecap="round"></path></svg><svg class="pop moon" aria-hidden="true" viewBox="0 0 32 32" style="width: 28px; height: 28px"><path d="M27 19A12 12 0 1 1 13 5a10 10 0 0 0 14 14z" fill="#23356b"></path><circle cx="24" cy="8" r="2" fill="#f0a500"></circle></svg><span data-flip-word>Switch to dark mode</span></button>
+</div>
+<script>import '../lib/header';</script>

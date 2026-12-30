@@ -1,0 +1,14 @@
+---
+import NewsItem from './NewsItem.astro';
+import { news } from '../data/news';
+---
+<div role="dialog" aria-modal="true" aria-labelledby="allnews" id="news-pop" hidden style="position: fixed; inset: 0; z-index: 7; display: flex; justify-content: center; align-items: center; padding: 20px 20px 20px; box-sizing: border-box">
+<button type="button" tabindex="-1" aria-label="Close the news" data-close style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: rgba(0,0,0,0.55)"></button>
+<div class="sheet" style="position: relative; box-sizing: border-box; width: 100%; max-width: 760px; max-height: 600px; border-radius: 32px; overflow: hidden; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; box-shadow: 0 24px 70px rgba(0,0,0,0.4)">
+<div style="flex: none; padding: 24px clamp(20px, 4vw, 40px); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 20px"><h2 id="allnews" style="margin: 0; font-weight: 500; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.03em">All the news</h2><button type="button" aria-label="Close" data-close style="flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 18px; height: 18px" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button></div>
+<div id="news-list" tabindex="0" role="region" aria-labelledby="allnews" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px clamp(20px, 4vw, 40px) 32px; outline-offset: -4px">
+<ul style="margin: 0; padding: 0; list-style: none">{news.map((n, i) => <NewsItem {...n} first={i === 0} />)}</ul>
+</div>
+</div>
+</div>
+<script>import '../lib/news';</script>

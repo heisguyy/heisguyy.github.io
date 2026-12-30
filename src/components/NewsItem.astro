@@ -1,0 +1,5 @@
+---
+interface Props { when: string; html: string; first: boolean }
+const { when, html, first } = Astro.props;
+---
+<li class="story" style={`padding: 14px 0; ${first ? '' : 'border-top: 1px solid var(--line); '}display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px`}><span class="pill" style={`flex: none; box-sizing: border-box; width: 112px; height: 44px; line-height: 42px; border: 1px solid var(--mute); border-radius: 22px; ${first ? 'background: var(--fg); color: var(--bg)' : 'color: var(--fg)'}; font-weight: 500; font-size: 17px; text-align: center; transition: background-color 0.2s`}>{when}</span><span style="flex: 1 1 260px; max-width: 640px; font-size: 20px; line-height: 1.45" set:html={html} /></li>
