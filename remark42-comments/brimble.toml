@@ -21,8 +21,10 @@ SITE = "portfolio"
 AUTH_ANON = "true"
 AUTH_EMAIL_ENABLE = "true"
 SMTP_HOST = "smtp.gmail.com"
-SMTP_PORT = "465"
-SMTP_TLS = "true"
+# Brimble blocks port 465
+SMTP_PORT = "587"
+SMTP_TLS = "false"
+SMTP_STARTTLS = "true"
 
 [services.remark42.secrets]
 required = ["REMARK_URL", "SECRET", "ALLOWED_HOSTS", "AUTH_EMAIL_FROM", "SMTP_USERNAME", "SMTP_PASSWORD"]

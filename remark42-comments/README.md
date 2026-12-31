@@ -22,7 +22,7 @@ Brimble builds the `Dockerfile`, so no plan with prebuilt Docker images is neede
 
 Leave `ADMIN_PASSWD` unset. Ask Brimble support for the address range of their proxy and set it as `TRUSTED_PROXY`, so limits apply to each visitor instead of everyone at once.
 
-If sign-in emails do not arrive, the host may block port 465. In `brimble.toml`, use `SMTP_PORT = "587"`, `SMTP_TLS = "false"` and `SMTP_STARTTLS = "true"`.
+Brimble blocks outgoing mail on port 465, so `brimble.toml` uses Gmail on port 587. If sign-in emails stop with a 504, check that port from the server: `nc -z -w 5 smtp.gmail.com 587 && echo open`.
 
 `start.sh` keeps deploys safe. Brimble's Pro plan briefly runs the old and new copies together, but Remark42's database can only be open in one. The old copy closes it before the new one starts, so comments drop out for a few seconds.
 
