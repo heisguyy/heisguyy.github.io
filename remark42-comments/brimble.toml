@@ -1,0 +1,33 @@
+#:schema https://brimble.io/schema/brimble.json
+# The comments server.
+[services.remark42]
+type = "web"
+
+[services.remark42.build]
+dockerfile = "Dockerfile"
+
+[services.remark42.deploy]
+port = 8080
+health = "/ping"
+
+# Leaving out "frame" turns off Brimble's X-Frame-Options header, which stops the site from showing comments.
+# Remark42 sends its own rule that lets in only the sites in ALLOWED_HOSTS.
+[services.remark42.network]
+headers = { nosniff = true }
+
+# every comment lives here
+[services.remark42.volume]
+path = "/srv/var"
+size = "10gb"
+snapshots = { schedule = "daily", retention = "7d", hour = 3 }
+
+[services.remark42.env]
+SITE = "portfolio"
+AUTH_ANON = "true"
+AUTH_EMAIL_ENABLE = "true"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "465"
+SMTP_TLS = "true"
+
+[services.remark42.secrets]
+required = ["REMARK_URL", "SECRET", "ALLOWED_HOSTS", "AUTH_EMAIL_FROM", "SMTP_USERNAME", "SMTP_PASSWORD"]
