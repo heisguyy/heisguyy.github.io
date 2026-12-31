@@ -6,6 +6,4 @@ test-results
 playwright-report
 .DS_Store
 portfolio-handoff
-infra/remark42/var
-infra/remark42/.env
 /remark42-comments/

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Oluwatosin Olajide's portfolio: a static Astro site with Preact for the interactive parts. It is hosted on Brimble from the `redesign` branch, with a separate Remark42 server for comments (`infra/remark42/`).
+Oluwatosin Olajide's portfolio: a static Astro site with Preact for the interactive parts. It is hosted on Brimble from the `redesign` branch, with a separate Remark42 server for comments (`remark42-comments`).
 
 **`main` still holds the old Jekyll site, which GitHub Pages serves at heisguyy.github.io. Do not merge `redesign` into `main` until the owner launches the new site.**
 
