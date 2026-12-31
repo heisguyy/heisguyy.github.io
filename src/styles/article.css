@@ -62,19 +62,40 @@ mark.lit{background:#f2dfa3;color:#111;box-shadow:0 0 0 4px #f2dfa3}
 .prose .katex .colorbox{border-radius:.28em}
 .prose picture,.prose figure>img{display:block}
 .prose figure img{display:block;width:100%;height:auto;border-radius:28px}
-.rk{margin-top:28px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.5}
-.rk button,.rk select,.rk input,.rk textarea{font:inherit;color:inherit}
-.rk .link{padding:0;border:0;background:none;color:var(--fg);font-weight:600;font-size:14px;line-height:32px;min-width:0}
+.rk{margin-top:28px;font-size:16px;line-height:1.6}
+.rk p{margin:0}
+.rk ul{margin:0;padding:0;list-style:none}
+.rk button,.rk input,.rk textarea{font:inherit;color:inherit}
+.rk .quiet,.rk time,.rk .who span{color:var(--soft)}
+.rk .link{min-height:32px;padding:0;border:0;background:none;color:var(--fg);font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:.2em}
 .rk .link:hover{color:var(--soft)}
-.rk .box{padding:12px;background:var(--panel)}
-.rk textarea{display:block;box-sizing:border-box;width:100%;min-height:110px;padding:10px 12px;border:0;border-radius:0;background:var(--field);resize:vertical}
-.rk textarea::placeholder,.rk input::placeholder{color:var(--soft);opacity:1}
-.rk .tool{width:32px;height:36px;padding:0;border:0;background:none;color:var(--soft);display:inline-flex;align-items:center;justify-content:center}
-.rk .tool:hover{color:var(--fg)}
-.rk .go2{height:40px;padding:0 16px;border:0;border-radius:4px;background:var(--fg);color:var(--bg);font-weight:600}
+.rk .me{margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.rk .me strong,.rk .who strong{font-weight:600}
+.rk summary{cursor:pointer;color:var(--soft)}
+.rk code{overflow-wrap:anywhere}
+.rk .box{padding:16px;border-radius:22px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.rk textarea,.rk input{display:block;box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rk textarea{min-height:110px;padding:12px 14px;resize:vertical}
+.rk input{height:44px;margin-top:4px;padding:0 14px}
+.rk textarea::placeholder{color:var(--soft);opacity:1}
+.rk .fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.rk .fields>*{flex:1 1 220px;min-width:0}
+.rk .send{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.rk .send p{flex:1 1 200px;font-weight:500}
+.rk .go2{height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--fg);color:var(--bg);font-weight:500}
 .rk .go2:hover{background:var(--soft)}
-.rk .kids{margin-left:12px;padding-left:12px;border-left:1px dotted var(--mute)}
-@media (max-width:700px){.rk .kids{margin-left:6px;padding-left:8px}.rk .tool{width:28px}}
+.rk .note{min-height:26px;margin:14px 0}
+.rk .all>li{padding:22px 0;border-top:1px solid var(--line)}
+.rk .who{display:flex;flex-wrap:wrap;gap:0 12px}
+.rk .said{overflow-wrap:anywhere}
+.rk .said p+p{margin-top:10px}
+.rk .said img{max-width:100%;height:auto}
+.rk .said pre{overflow-x:auto}
+.rk .acts{display:flex;gap:18px}
+.rk article .box{margin-top:12px}
+.rk .kids{margin:18px 0 0 12px;padding-left:18px;border-left:1px solid var(--line)}
+.rk .kids>li+li{margin-top:18px}
+@media (max-width:700px){.rk .kids{margin-left:2px;padding-left:12px}.rk input,.rk textarea{font-size:16px}}
 @media (max-width:1020px){
 .side{position:fixed;z-index:6;width:auto!important;transition:transform .35s cubic-bezier(.3,1,.4,1),visibility .35s;opacity:1}
 .toc{left:0;top:0;bottom:0;transform:translateX(-102%);background:var(--bg);border-radius:0 28px 28px 0;box-shadow:0 0 60px rgba(0,0,0,.3)}.toc .stick{position:static;width:min(320px,82vw);box-sizing:border-box;height:100%;overflow-y:auto;padding:24px 20px}

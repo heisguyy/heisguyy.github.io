@@ -1,0 +1,31 @@
+# Sits in front of Remark42. Brimble forbids showing its pages inside another site, so the essay page draws
+# the comments itself. To post, it needs the token Remark42 keeps in a cookie that other addresses cannot read.
+# /session gives that token to the site in ALLOWED_HOSTS and to no one else.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	@site {
+		path /session
+		header Origin {$ALLOWED_HOSTS}
+	}
+	handle @site {
+		header Access-Control-Allow-Origin {$ALLOWED_HOSTS}
+		header Access-Control-Allow-Credentials true
+		header Vary Origin
+		header Cache-Control no-store
+		respond "{http.request.cookie.XSRF-TOKEN}" 200
+	}
+	handle /session {
+		respond 403
+	}
+	handle {
+		reverse_proxy 127.0.0.1:{$REMARK_PORT} {
+			# pass on the visitor's address as Brimble reported it
+			header_up X-Forwarded-For {header.X-Forwarded-For}
+		}
+	}
+}

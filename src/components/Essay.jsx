@@ -2,7 +2,7 @@ import { Component, render } from 'preact';
 import { COMMENTS } from '../config';
 import figures from '../figures';
 import { Call, spell } from '../lib/call';
-import { showComments } from '../lib/comments';
+import Comments from './Comments';
 import Recording from './Recording';
 
 const START = { id: 'start', t: 'Introduction', main: true };
@@ -30,12 +30,10 @@ export default class Essay extends Component {
     window.addEventListener('resize', this.track);
     window.addEventListener('keydown', this.escape);
     this.track();
-    if (COMMENTS.host) this.hideComments = showComments(this.props.url, this.props.title);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
     this.call.close();
-    this.hideComments?.();
     window.removeEventListener('scroll', this.track);
     window.removeEventListener('resize', this.track);
     window.removeEventListener('keydown', this.escape);
@@ -147,7 +145,7 @@ export default class Essay extends Component {
 </article>
 {v.comments && <section id="comments" data-toc="Comments" data-main aria-label="Comments" style={`margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); scroll-margin-top: 64px`}>
 <h2 style="margin: 0; font-weight: 500; font-size: clamp(25px, 2vw, 29px); line-height: 1.12; letter-spacing: -0.03em">Your turn, <span style="color: var(--mute)">say something.</span></h2>
-<div id="remark42" style="margin-top: 28px"></div>
+<Comments url={this.props.url} title={this.props.title} />
 </section>}
 <div class="fit" style="margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px"><a class="more" href="/writing/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 44px; padding: 0 19px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 16px; line-height: 1; text-decoration: none; white-space: nowrap">See all writing<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg></a><a class="more" href="/" style="display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 44px; padding: 0 19px; border: 1px solid var(--mute); border-radius: 24px; background: transparent; color: var(--fg); font-weight: 500; font-size: 16px; line-height: 1; text-decoration: none; white-space: nowrap">Back home</a></div></div>
 <aside class={v.chat.cls} aria-label="Talk about this essay"><div class="stick">{v.chat.busy && (<><div style="box-sizing: border-box; padding: 22px 22px 20px; border-radius: 32px; background: #161616; color: #fff; display: flex; flex-direction: column; gap: 10px">

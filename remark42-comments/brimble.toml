@@ -1,5 +1,5 @@
 #:schema https://brimble.io/schema/brimble.json
-# The comments server.
+# The comments server. Brimble reads this file, not the site's, when the project's root directory is remark42-comments.
 [services.remark42]
 type = "web"
 
@@ -9,11 +9,6 @@ dockerfile = "Dockerfile"
 [services.remark42.deploy]
 port = 8080
 health = "/ping"
-
-# Leaving out "frame" turns off Brimble's X-Frame-Options header, which stops the site from showing comments.
-# Remark42 sends its own rule that lets in only the sites in ALLOWED_HOSTS.
-[services.remark42.network]
-headers = { nosniff = true }
 
 # every comment lives here
 [services.remark42.volume]

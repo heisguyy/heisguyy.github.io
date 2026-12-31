@@ -1,11 +1,12 @@
 #!/bin/sh
 # Runs one copy of Remark42 on the disk at a time. During a deploy Brimble briefly runs the old and
 # new copies together, and Remark42's database can only be open in one of them.
-# From https://paper.brimble.io/projects/persistent-disk, with the data folder and port changed.
+# From https://paper.brimble.io/projects/persistent-disk, with the data folder changed and Caddy added.
 set -eu
 
 DATA_DIR="${DATA_DIR:-/srv/var}"
-export REMARK_PORT="${PORT:-8080}"
+export PORT="${PORT:-8080}"
+export REMARK_PORT=18080 REMARK_ADDRESS=127.0.0.1
 ME="$(hostname)-$$-$(date +%s)"
 OWNER="$DATA_DIR/.disk-owner"
 ALIVE="$DATA_DIR/.disk-alive"
@@ -35,10 +36,13 @@ owns_disk || idle
 
 "$@" &
 APP=$!
+caddy run --config /srv/Caddyfile --adapter caddyfile &
+WEB=$!
 trap 'kill -TERM "$APP" 2>/dev/null' TERM INT
 
 # Keep the heartbeat fresh, and hand the disk over when another copy claims it.
 while kill -0 "$APP" 2>/dev/null; do
+  kill -0 "$WEB" 2>/dev/null || kill -TERM "$APP" 2>/dev/null || true
   date +%s >"$ALIVE"
   if ! owns_disk; then
     kill -TERM "$APP" 2>/dev/null || true

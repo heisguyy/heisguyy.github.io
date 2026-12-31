@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { remark } from './remark';
 
 const ESSAY = '/blog/demystifying-loss-functions/';
 const API = 'https://fhotcnzhy3vowhhvg3usulozai0ufpjj.lambda-url.eu-central-1.on.aws';
-test.beforeEach(({ page }) => page.route('http://localhost:8088/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' })));
+test.beforeEach(({ page }) => remark(page));
 
 // counts sounds and records how loud they are, since a test cannot listen
 const listen = (page: Page) => page.addInitScript(() => {
@@ -205,4 +206,40 @@ test('equation tints are visible behind their symbols', async ({ page }) => {
   const box = page.locator('.prose li [style*="background-color:#3f6db3"]').first();
   const size = await box.evaluate((el) => { const r = el.getBoundingClientRect(); return [r.width, r.height]; });
   expect(Math.min(...size)).toBeGreaterThan(10);
+});
+
+test('comments: a name, a reply by email code, and staying signed in', async ({ page }) => {
+  await page.goto(ESSAY);
+  const box = page.locator('#comments');
+  await box.scrollIntoViewIfNeeded();
+  await expect(box.getByText('First!')).toBeVisible();
+  await box.getByLabel('Your comment').fill('Hello there');
+  await box.getByLabel('Name').fill('A');
+  await box.getByRole('button', { name: 'Post' }).click();
+  await expect(box.getByRole('alert')).toContainText('3 to 64');
+  await box.getByLabel('Name').fill('Tobi');
+  await box.getByRole('button', { name: 'Post' }).click();
+  await expect(box.getByText('Hello there')).toBeVisible();
+  await expect(box.getByText('Commenting as Tobi')).toBeVisible();
+  await expect(box.getByLabel('Your comment')).toHaveValue('');
+  await box.getByRole('button', { name: 'Sign out' }).click();
+
+  const first = box.locator('li', { hasText: 'First!' });
+  await first.getByRole('button', { name: 'Reply to Ada' }).click();
+  await expect(first.getByLabel('Your reply')).toBeFocused();
+  await first.getByLabel('Your reply').fill('Well said');
+  await first.getByLabel('Name').fill('Grace');
+  await first.getByLabel(/^Email/).fill('grace@example.com');
+  await first.getByRole('button', { name: 'Email me a code' }).click();
+  await expect(first.getByLabel('Code from the email')).toBeFocused();
+  await first.getByLabel('Code from the email').fill('bad');
+  await first.getByRole('button', { name: 'Reply', exact: true }).click();
+  await expect(first.getByRole('alert')).toContainText('didn’t work');
+  await first.getByLabel('Code from the email').fill('good-code');
+  await first.getByRole('button', { name: 'Reply', exact: true }).click();
+  await expect(box.locator('.kids').getByText('Well said')).toBeVisible();
+
+  await page.reload();
+  await box.scrollIntoViewIfNeeded();
+  await expect(box.getByText('Commenting as Grace')).toBeVisible();
 });

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { remark } from './remark';
 
 const PAGES = ['/', '/projects/', '/writing/', '/blog/demystifying-loss-functions/', '/transcribe/'];
 const SHOTS = process.env.SHOTS;
@@ -6,8 +7,7 @@ const SHOTS = process.env.SHOTS;
 for (const path of PAGES) for (const width of [360, 390, 768, 1040, 1366, 1440]) for (const tone of [233, 24]) {
   test(`${path} at ${width} in ${tone === 24 ? 'dark' : 'light'}`, async ({ page }) => {
     const errors: string[] = [];
-    // comments are checked on their own, with a server running
-    await page.route('http://localhost:8088/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+    await remark(page);
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(e.message));
     await page.setViewportSize({ width, height: width < 500 ? 780 : 800 });

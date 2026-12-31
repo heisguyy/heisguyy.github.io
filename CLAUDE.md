@@ -27,6 +27,7 @@ The browser tests reuse whatever is on port 4329, so stop an old preview after c
 - **`src/pages/`**: thin pages. Static sections are `.astro` components. Stateful parts are `.jsx`: `Hero` (parrots and call), `KnightsTour`, `Essay` (reading page), `Transcriber`.
 - **`src/lib/call.ts`**: the scripted parrot calls (sound, captions, moving bars, recording). `Hero` and `Essay` only decide what is said next. Lines play from `public/media/voices.json`, keyed by their exact text. A line without a recording falls back to the browser's voice, then to silent captions.
 - **`src/lib/tone.ts`**: works out every color from one gray, saved in localStorage as `tone`. `Base.astro` also inlines `paint()` in `<head>`, so that function must not use anything outside itself.
+- **`src/components/Comments.jsx`** and **`src/lib/comments.ts`**: the comments box. It uses Remark42's API, because Brimble blocks Remark42's own iframe. The server is in `remark42-comments/`, which has its own guide.
 - **`src/lib/remark-essay.mjs`**: the extra essay syntax below.
 - **`src/data/`**: projects and news. A project's `art` names a file in `src/components/art/`.
 - Styles came from the design files. Several rules depend on direct children (`main>section`, `#top>*`), so check the layout tests after changing page structure.
